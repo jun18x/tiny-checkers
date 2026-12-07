@@ -16,13 +16,13 @@ for i in range(32):
  MP[i]=_R[r]+[0,0,1,3,3,1,0,0][f]
  KP[i]=(3-abs(3.5-f))+(3-abs(3.5-r)) if 0<r<7 else 0
 def EV(B):
- s=0
+ s=L=N=0
  for k in range(4):
   m=B[k];p=KP if k&1 else MP;v=300 if k&1 else 100
   while m:
    x=m&-m;i=x.bit_length()-1;m^=x
-   s+=(v+p[MR[i] if k>1 else i])*(-1)**(k>1)
- return s
+   s+=(v+p[MR[i] if k>1 else i])*(-1)**(k>1);L+=v*(-1)**(k>1);N+=1
+ return s+(L//100*(14-N)*3 if N<=14 else 0)
 def AP(B,side,i,j,mid,king):
  L=list(B);bi,bj=1<<i,1<<j;a,b=(0,1) if side==0 else (2,3)
  if king:L[b]=L[b]&~bi|bj
